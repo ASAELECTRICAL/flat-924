@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specifications — Flat 924 Nell Gwynn House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1A3557; --navy-d: #0F2035; --gold: #C8941A; --gold-l: #E0AE3A;
+      --white: #FFFFFF; --off: #F7F5F1; --grey: #8A8A8A; --light: #E8EDF2;
+      --text: #1C1C1C;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--navy-d); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 40px; height: 56px;
+      border-bottom: 1px solid rgba(200,148,26,0.3);
+    }
+    .nav-brand { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: 0.12em; color: var(--white); text-transform: uppercase; text-decoration: none; }
+    .nav-brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.7); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    .page-header {
+      margin-top: 56px;
+      background: linear-gradient(135deg, var(--navy-d) 0%, var(--navy) 100%);
+      padding: 60px 60px 48px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .page-header-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 12px; }
+    .page-header-title { font-family: var(--serif); font-size: clamp(32px, 5vw, 52px); font-weight: 400; color: var(--white); line-height: 1.1; }
+    .page-header-title em { font-style: italic; color: var(--gold-l); }
+    .page-header-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 10px; }
+
+    .specs-nav {
+      background: var(--off); border-bottom: 1px solid var(--light);
+      padding: 0 60px; display: flex; gap: 0; overflow-x: auto;
+    }
+    .specs-nav a {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--grey); text-decoration: none; padding: 16px 20px;
+      border-bottom: 2px solid transparent; white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .specs-nav a:hover { color: var(--navy); border-bottom-color: var(--gold); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 60px 60px; }
+
+    .specs-section { margin-bottom: 64px; }
+    .specs-section-header {
+      display: flex; align-items: baseline; gap: 16px;
+      margin-bottom: 24px; padding-bottom: 12px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .specs-section-num { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.1em; }
+    .specs-section-title { font-family: var(--serif); font-size: 26px; color: var(--navy); font-weight: 400; }
+
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table thead tr { background: var(--navy); }
+    .spec-table thead th {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); text-align: left; padding: 10px 14px;
+    }
+    .spec-table tbody tr { border-bottom: 1px solid var(--light); }
+    .spec-table tbody tr:nth-child(even) { background: var(--off); }
+    .spec-table tbody td { padding: 13px 14px; font-size: 13px; vertical-align: top; line-height: 1.5; }
+    .spec-table td.item { font-weight: 500; color: var(--navy); white-space: nowrap; }
+    .spec-table td.supplier { color: var(--grey); font-size: 12px; }
+    .spec-table td.price { font-family: var(--mono); font-size: 12px; text-align: right; white-space: nowrap; }
+    .spec-table td.status { text-align: center; }
+    .badge {
+      display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+    }
+    .badge.confirmed { background: #e6f4ed; color: #2d7a4f; }
+    .badge.tbc { background: #fef7e6; color: #a06c00; }
+    .badge.advisory { background: #eef2f8; color: var(--navy); }
+    .spec-link { font-size: 11px; color: var(--navy); }
+    .spec-link a { color: var(--gold); text-decoration: none; }
+    .spec-link a:hover { text-decoration: underline; }
+
+    .appliances-total {
+      background: var(--navy); color: var(--white);
+      padding: 16px 20px; display: flex; justify-content: space-between;
+      align-items: center; margin-top: -1px;
+    }
+    .appliances-total-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .appliances-total-value { font-family: var(--mono); font-size: 16px; color: var(--gold-l); }
+
+    .stone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 4px; }
+    .stone-card {
+      border: 1px solid var(--light); padding: 20px;
+      border-top: 3px solid var(--gold);
+    }
+    .stone-card-name { font-family: var(--serif); font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+    .stone-card-brand { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+    .stone-card-detail { font-size: 12px; color: var(--grey); line-height: 1.6; }
+    .stone-card-use { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 10px; }
+
+    footer {
+      background: var(--navy-d); padding: 40px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 2px solid var(--gold); margin-top: 40px;
+    }
+    .footer-left { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+    .footer-left strong { color: var(--white); }
+    .footer-right { font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.3); text-align: right; line-height: 2; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .page-header { padding: 40px 24px 32px; }
+      .specs-nav { padding: 0 24px; }
+      main { padding: 40px 24px; }
+      .stone-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 20px; padding: 32px 24px; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html">ASA <span>Electrical</span> Ltd</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="index.html#programme">Programme</a></li>
+      <li><a href="specs.html" class="active">Specifications</a></li>
+      <li><a href="index.html#financials">Financials</a></li>
+      <li><a href="index.html#pending">Pending</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-eyebrow">Materials &amp; Specifications Register</div>
+    <h1 class="page-header-title">Flat 924 — <em>Confirmed Selections</em></h1>
+    <div class="page-header-sub">Last updated 7 July 2026 · Reference ASA-2026-924</div>
+  </div>
+
+  <div class="specs-nav">
+    <a href="#flooring">Flooring</a>
+    <a href="#kitchen">Kitchen</a>
+    <a href="#worktop">Worktop &amp; Splashback</a>
+    <a href="#appliances">Appliances</a>
+    <a href="#ac">Air Conditioning</a>
+    <a href="#bathroom">Bathroom</a>
+  </div>
+
+  <main>
+
+    <!-- FLOORING -->
+    <div class="specs-section" id="flooring">
+      <div class="specs-section-header">
+        <span class="specs-section-num">01</span>
+        <h2 class="specs-section-title">Flooring</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Item</th><th>Specification</th><th>Supplier</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">Main flooring</td>
+            <td>Herringbone Timeless Oak — SDH3740<br>Rigid Vinyl (Oake &amp; Gray collection)<br><span style="font-size:11px;color:var(--grey);">All rooms except bathroom</span></td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Bathroom floor</td>
+            <td>Tiles — to be selected by client</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- KITCHEN UNITS -->
+    <div class="specs-section" id="kitchen">
+      <div class="specs-section-header">
+        <span class="specs-section-num">02</span>
+        <h2 class="specs-section-title">Kitchen Units</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Item</th><th>Specification</th><th>Supplier</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">Doors &amp; fronts</td>
+            <td>Hockley Textures Oak<br>Top and bottom finishing panels included</td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Interior cabinets</td>
+            <td>Wood carcass</td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Interior drawers</td>
+            <td>Wood</td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Under-sink unit</td>
+            <td>Anthracite finish</td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Handles</td>
+            <td>Hexagonal T-Bar — HKB3115<br>Brushed Nickel finish</td>
+            <td class="supplier">Howdens</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Basin</td>
+            <td>Stainless steel</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Tap</td>
+            <td>Hans Grohe</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WORKTOP & SPLASHBACK -->
+    <div class="specs-section" id="worktop">
+      <div class="specs-section-header">
+        <span class="specs-section-num">03</span>
+        <h2 class="specs-section-title">Worktop &amp; Splashback</h2>
+      </div>
+      <div class="stone-grid">
+        <div class="stone-card">
+          <div class="stone-card-name">Seaport Suede</div>
+          <div class="stone-card-brand">Silestone · Hybriq Technology</div>
+          <div class="stone-card-detail">
+            Dark grey, textured suede finish. Engineered quartz surface with hybrid mineral and recycled formulation. 25-year quality guarantee.<br><br>
+            Ref: JCB-1T10094
+          </div>
+          <div class="stone-card-use">Worktop — 30mm · Splashback — 20mm (thickness TBC)<br>Supplier: Magnet</div>
+        </div>
+        <div class="stone-card" style="border-top-color: var(--grey); opacity: 0.7;">
+          <div class="stone-card-name">Pebble Nunn</div>
+          <div class="stone-card-brand">Silestone · Alternative sample</div>
+          <div class="stone-card-detail">
+            Mid-tone grey, smooth finish. Also shown as a splashback alternative.<br><br>
+            Ref: CUB-01 / CN-1T15u04<br><br>
+            <strong style="color:var(--gold);">⚠ Confirm: is this the splashback stone, or is splashback also Seaport Suede?</strong>
+          </div>
+          <div class="stone-card-use">Application: to be confirmed by client</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLIANCES -->
+    <div class="specs-section" id="appliances">
+      <div class="specs-section-header">
+        <span class="specs-section-num">04</span>
+        <h2 class="specs-section-title">Kitchen Appliances</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Appliance</th><th>Model</th><th>Supplier</th><th class="price" style="text-align:right;">Price exc. VAT</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">Dishwasher</td>
+            <td>Miele G5790 SCVi — fully integrated slimline, 9 place settings, C rated<br><span class="spec-link"><a href="https://markselectrical.co.uk/12153420_miele-fully-integrated-slimline-dishwasher" target="_blank">markselectrical.co.uk →</a></span></td>
+            <td class="supplier">Marks Electrical</td>
+            <td class="price">£1,154</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Cooker hood</td>
+            <td>Siemens LB56NAC60B iQ500 — canopy, black, 570 m³/h, B rated<br><span class="spec-link"><a href="https://markselectrical.co.uk/lb56nac60b_siemens-canopy-cooker-hood" target="_blank">markselectrical.co.uk →</a></span></td>
+            <td class="supplier">Marks Electrical</td>
+            <td class="price">£449</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Induction hob</td>
+            <td>Siemens EX375FXB1E iQ700 — 30cm flexInduction domino, touch slider<br><span class="spec-link"><a href="https://www.ruislipappliances.com/products/EX375FXB1E.htm" target="_blank">ruislipappliances.com →</a></span></td>
+            <td class="supplier">Ruislip Appliances</td>
+            <td class="price">£599</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Fridge / freezer</td>
+            <td>Liebherr Pure ICNSd5603 — 194cm, integrated, frost free, 285L<br><span class="spec-link"><a href="https://ao.com/product/icnsd5603-liebherr-pure-fridge-freezer-white-106543-28.aspx" target="_blank">ao.com →</a></span></td>
+            <td class="supplier">AO.com</td>
+            <td class="price">£792</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Microwave</td>
+            <td>Miele M2224SC — built-in with grill, obsidian black<br><span class="spec-link"><a href="https://www.appliancecentre.co.uk/p/miele-m2224sc-obsidian-black-built-in-microwave-with-grill-2/" target="_blank">appliancecentre.co.uk →</a></span></td>
+            <td class="supplier">Appliance Centre</td>
+            <td class="price">£695</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Washing machine</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="price">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="appliances-total">
+        <span class="appliances-total-label">Confirmed appliances total (exc. VAT)</span>
+        <span class="appliances-total-value">£3,689</span>
+      </div>
+    </div>
+
+    <!-- AIR CONDITIONING -->
+    <div class="specs-section" id="ac">
+      <div class="specs-section-header">
+        <span class="specs-section-num">05</span>
+        <h2 class="specs-section-title">Air Conditioning</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Item</th><th>Specification</th><th>Supplier</th><th class="price" style="text-align:right;">Price exc. VAT</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">AC unit</td>
+            <td>
+              Powrmatic Vision VertiCool 3.1 DW<br>
+              Vertical twin-duct · 3.1 kW · R32 refrigerant · WiFi<br>
+              White · No external condenser required<br>
+              Two 165mm wall apertures · 293mm apart<br>
+              Dimensions: 500 × 1398 × 185mm<br>
+              <span class="spec-link"><a href="https://climtec.co.uk/shop/powrmatic-vision-verticool-3-1-dw-r32-vertical-twin-duct-165mm-holes-dc-wifi-3-1kw/" target="_blank">climtec.co.uk →</a></span>
+            </td>
+            <td class="supplier">Climtec</td>
+            <td class="price">£2,925<br><span style="font-size:10px;color:var(--grey);">inc. delivery</span></td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Installation</td>
+            <td>Wall mounting, core drilling for twin ducts, electrical connection and commissioning</td>
+            <td class="supplier">ASA Electrical</td>
+            <td class="price">£880</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BATHROOM -->
+    <div class="specs-section" id="bathroom">
+      <div class="specs-section-header">
+        <span class="specs-section-num">06</span>
+        <h2 class="specs-section-title">Bathroom</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Item</th><th>Specification</th><th>Supplier</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item">Extractor fan</td>
+            <td>PAX — model to be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Heated towel rail</td>
+            <td>NORDHEM Handdukstork Fiskebäck Krom (chrome)<br><span style="font-size:11px;color:var(--grey);">To be brought from Sweden by client</span></td>
+            <td class="supplier">Client supply</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Shower screen</td>
+            <td>Glass with door</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td class="item">Floor tiles</td>
+            <td>To be selected by client</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Wall tiles</td>
+            <td>To be selected by client</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Toilet</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Shower tray</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Shower mixer</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Pump</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+          <tr>
+            <td class="item">Basin / vanity</td>
+            <td>To be confirmed</td>
+            <td class="supplier">TBC</td>
+            <td class="status"><span class="badge tbc">TBC</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      <strong>ASA Electrical Ltd</strong> · Professional General Building Services<br>
+      Adivalter Sfalsin — Site Manager · 0788 654 6386 · asaelectrical@me.com<br>
+      In partnership with Chelsea Electrical Ltd (NICEIC Approved Contractor)
+    </div>
+    <div class="footer-right">
+      Company Reg: 05815594 · VAT: GB477934240<br>
+      Project Ref: ASA-2026-924<br>
+      Flat 924 · Nell Gwynn House · London SW3 3BH
+    </div>
+  </footer>
+
+</body>
+</html>

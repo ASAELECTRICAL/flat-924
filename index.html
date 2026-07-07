@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flat 924 — Nell Gwynn House — Refurbishment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1A3557;
+      --navy-d: #0D1F33;
+      --gold:   #C8941A;
+      --gold-l: #DFB040;
+      --white:  #FFFFFF;
+      --off:    #F6F4F0;
+      --grey:   #888888;
+      --light:  #E4EAF0;
+      --text:   #1C1C1C;
+      --serif:  'Cormorant Garamond', Georgia, serif;
+      --sans:   'Inter', system-ui, sans-serif;
+      --mono:   'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--text); background: var(--white); -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(13,31,51,0.95); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 58px;
+      border-bottom: 1px solid rgba(200,148,26,0.25);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo {
+      width: 28px; height: 28px;
+      background: var(--navy);
+      border: 1px solid rgba(200,148,26,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 10px; color: var(--gold); font-weight: 500;
+    }
+    .nav-name { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--white); text-transform: uppercase; }
+    .nav-name span { color: var(--gold); }
+    .nav-links { display: flex; gap: 0; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.55); text-decoration: none; text-transform: uppercase;
+      padding: 0 18px; height: 58px; display: flex; align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); border-bottom-color: var(--gold); }
+    .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      height: 100vh; min-height: 700px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://adisfalsin.github.io/flat-117/images/nell-gwynn-house.jpg');
+      background-size: cover; background-position: center 30%;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(13,31,51,0.35) 0%,
+        rgba(13,31,51,0.2) 30%,
+        rgba(13,31,51,0.6) 65%,
+        rgba(13,31,51,0.92) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 64px 72px;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(56px, 9vw, 110px);
+      font-weight: 300; line-height: 0.95; color: var(--white);
+      margin-bottom: 6px; letter-spacing: -0.01em;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-l); font-weight: 300; }
+    .hero-address {
+      font-family: var(--serif); font-size: clamp(16px, 2vw, 22px);
+      font-style: italic; color: rgba(255,255,255,0.5);
+      margin-bottom: 52px; font-weight: 300;
+    }
+    .hero-stats {
+      display: flex; gap: 0;
+      border-top: 1px solid rgba(200,148,26,0.3);
+      padding-top: 28px;
+    }
+    .hero-stat {
+      padding: 0 32px 0 0; margin-right: 32px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+      color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 5px;
+    }
+    .hero-stat-value { font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 400; }
+    .hero-scroll {
+      position: absolute; bottom: 28px; right: 48px; z-index: 2;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.35); text-transform: uppercase;
+      writing-mode: vertical-rl; display: flex; align-items: center; gap: 8px;
+    }
+    .hero-scroll::after { content: ''; display: block; width: 1px; height: 40px; background: rgba(255,255,255,0.2); }
+
+    /* PHASE BAR */
+    .phase-bar {
+      background: var(--navy-d);
+      border-bottom: 1px solid rgba(200,148,26,0.2);
+      padding: 0 64px;
+      display: flex; align-items: stretch; overflow-x: auto;
+    }
+    .phase-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 20px; white-space: nowrap;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.25);
+      border-bottom: 2px solid transparent;
+      position: relative;
+    }
+    .phase-item::after {
+      content: '→'; margin-left: 10px; color: rgba(255,255,255,0.1);
+      font-size: 10px;
+    }
+    .phase-item:last-child::after { display: none; }
+    .phase-item.done { color: rgba(255,255,255,0.4); }
+    .phase-item.done .phase-dot { background: rgba(255,255,255,0.3); }
+    .phase-item.active {
+      color: var(--gold); border-bottom-color: var(--gold);
+    }
+    .phase-item.active .phase-dot { background: var(--gold); }
+    .phase-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    section { padding: 88px 64px; }
+    section.alt { background: var(--off); }
+
+    .eyebrow {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(28px, 4vw, 46px);
+      font-weight: 300; color: var(--navy); line-height: 1.1; margin-bottom: 48px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* OVERVIEW */
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--light); border: 1px solid var(--light);
+    }
+    .ov-card { background: var(--white); padding: 28px 24px; }
+    .alt .ov-card { background: var(--off); }
+    .ov-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    }
+    .ov-value {
+      font-family: var(--serif); font-size: 20px; color: var(--navy); line-height: 1.3;
+    }
+    .ov-note { font-size: 11px; color: var(--grey); margin-top: 5px; }
+
+    /* PROGRAMME */
+    .prog-grid {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px;
+    }
+    .week {
+      background: var(--light); border-radius: 3px;
+      padding: 16px 8px; text-align: center;
+      transition: transform 0.15s;
+    }
+    .week:hover { transform: translateY(-2px); }
+    .week.paid {
+      background: var(--navy-d); border: 1px solid rgba(200,148,26,0.3);
+    }
+    .week.active { background: var(--gold); }
+    .week.upcoming { opacity: 0.7; }
+    .wk-num {
+      font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em;
+      color: rgba(0,0,0,0.35); display: block; margin-bottom: 5px;
+    }
+    .week.paid .wk-num, .week.active .wk-num { color: rgba(255,255,255,0.5); }
+    .week.active .wk-num { color: rgba(13,31,51,0.5); }
+    .wk-date { font-size: 10px; font-weight: 600; display: block; margin-bottom: 6px; color: var(--text); }
+    .week.paid .wk-date { color: rgba(255,255,255,0.7); }
+    .week.active .wk-date { color: var(--navy-d); }
+    .wk-amt { font-family: var(--mono); font-size: 9px; color: var(--navy); }
+    .week.paid .wk-amt { color: var(--gold-l); }
+    .week.active .wk-amt { color: var(--navy-d); font-weight: 600; }
+
+    /* FINANCIALS */
+    .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .fin-title {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); padding-bottom: 12px;
+      border-bottom: 1px solid var(--gold); margin-bottom: 0;
+    }
+    .fin-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 13px;
+    }
+    .fin-row.subtotal { font-weight: 600; color: var(--navy); border-bottom: 2px solid var(--navy); }
+    .fin-row.grand {
+      font-family: var(--serif); font-size: 22px; font-weight: 400;
+      color: var(--navy); border: none; padding-top: 12px;
+    }
+    .fin-amt { font-family: var(--mono); font-size: 12px; }
+    .fin-row.grand .fin-amt { font-size: 22px; }
+
+    .sched-table { width: 100%; border-collapse: collapse; margin-top: 0; }
+    .sched-table th {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--grey);
+      text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--light);
+    }
+    .sched-table td { font-size: 13px; padding: 10px 12px; border-bottom: 1px solid var(--light); }
+    .sched-table td:last-child { font-family: var(--mono); font-size: 11px; text-align: right; }
+    .sched-table tr.paid td { color: var(--grey); }
+    .tick { color: #2a7a4f; font-size: 11px; margin-left: 4px; }
+
+    /* PENDING */
+    .pending-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pend-card {
+      padding: 20px 20px 20px 24px;
+      border: 1px solid var(--light); border-left: 3px solid var(--gold);
+      background: var(--white);
+    }
+    .alt .pend-card { background: var(--off); }
+    .pend-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    .pend-detail { font-size: 12px; color: var(--grey); line-height: 1.55; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-d); padding: 56px 64px 40px;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 40px;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: var(--serif); font-size: 28px; font-weight: 300;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .footer-brand-sub { font-size: 11px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 20px; }
+    .footer-contact { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 2; }
+    .footer-contact a { color: var(--gold-l); text-decoration: none; }
+    .footer-col-title {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 8px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-l); }
+    .footer-reg {
+      font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.25);
+      line-height: 2;
+    }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: rgba(255,255,255,0.2);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 20px; }
+      .hero-content { padding: 0 24px 56px; }
+      section { padding: 60px 24px; }
+      .overview-grid { grid-template-columns: 1fr 1fr; }
+      .prog-grid { grid-template-columns: repeat(5, 1fr); }
+      .fin-grid { grid-template-columns: 1fr; }
+      .pending-grid { grid-template-columns: 1fr; }
+      footer { padding: 40px 24px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-logo">ASA</div>
+    <span class="nav-name">ASA <span>Electrical</span> Ltd</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#overview" class="active">Overview</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="specs.html">Specifications</a></li>
+    <li><a href="#pending">Pending</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Refurbishment Works · Live Project · SW3</div>
+    <h1 class="hero-title">Flat 924<br><em>Nell Gwynn House</em></h1>
+    <p class="hero-address">Sloane Avenue · Chelsea · London SW3 3BH</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-label">Current Phase</span>
+        <span class="hero-stat-value">First Fix</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Contractor</span>
+        <span class="hero-stat-value">ASA Electrical Ltd</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Client</span>
+        <span class="hero-stat-value">Rickard &amp; Josefin Werneker</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Programme</span>
+        <span class="hero-stat-value">8–12 Weeks</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Last Updated</span>
+        <span class="hero-stat-value">7 July 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</div>
+
+<!-- PHASE BAR -->
+<div class="phase-bar">
+  <div class="phase-item done"><div class="phase-dot"></div>Strip-Out</div>
+  <div class="phase-item done"><div class="phase-dot"></div>Subfloor</div>
+  <div class="phase-item done"><div class="phase-dot"></div>Wallpaper</div>
+  <div class="phase-item active"><div class="phase-dot"></div>First Fix</div>
+  <div class="phase-item"><div class="phase-dot"></div>Plastering</div>
+  <div class="phase-item"><div class="phase-dot"></div>Second Fix</div>
+  <div class="phase-item"><div class="phase-dot"></div>Kitchen &amp; Bath</div>
+  <div class="phase-item"><div class="phase-dot"></div>Decoration</div>
+  <div class="phase-item" style="--after:none"><div class="phase-dot"></div>Snagging</div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="eyebrow">01 — Overview</div>
+  <h2 class="section-title">Project at <em>a glance</em></h2>
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-label">Project Value</div>
+      <div class="ov-value">£84,561</div>
+      <div class="ov-note">Excluding VAT · Ref ASA-2026-924-08</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Property</div>
+      <div class="ov-value">Studio flat, 9th floor</div>
+      <div class="ov-note">Nell Gwynn House, Chelsea SW3</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Scope</div>
+      <div class="ov-value">Full refurbishment</div>
+      <div class="ov-note">Kitchen · Bathroom · Electrical · Plumbing · Décor</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Electrical Partner</div>
+      <div class="ov-value">Chelsea Electrical Ltd</div>
+      <div class="ov-note">NICEIC Approved Contractor</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Works Commenced</div>
+      <div class="ov-value">July 2026</div>
+      <div class="ov-note">Strip-out, subfloor and wallpaper complete</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Estimated Completion</div>
+      <div class="ov-value">September 2026</div>
+      <div class="ov-note">Subject to programme and client selections</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section id="programme" class="alt">
+  <div class="eyebrow">02 — Programme</div>
+  <h2 class="section-title">Payment &amp; works <em>schedule</em></h2>
+  <div class="prog-grid">
+    <div class="week paid">
+      <span class="wk-num">DEPOSIT</span>
+      <span class="wk-date">On Acceptance</span>
+      <span class="wk-amt">50% of contract</span>
+    </div>
+    <div class="week active">
+      <span class="wk-num">PAYMENT 1</span>
+      <span class="wk-date">10 Jul</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 2</span>
+      <span class="wk-date">17 Jul</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 3</span>
+      <span class="wk-date">24 Jul</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 4</span>
+      <span class="wk-date">31 Jul</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 5</span>
+      <span class="wk-date">7 Aug</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 6</span>
+      <span class="wk-date">14 Aug</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 7</span>
+      <span class="wk-date">21 Aug</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 8</span>
+      <span class="wk-date">28 Aug</span>
+      <span class="wk-amt">Friday</span>
+    </div>
+    <div class="week upcoming">
+      <span class="wk-num">PAYMENT 9</span>
+      <span class="wk-date">4 Sep</span>
+      <span class="wk-amt">Friday — Final</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--grey);margin-top:14px;">Weekly payments due every Friday. Programme estimated at 8–12 weeks.</p>
+</section>
+
+
+
+<!-- PENDING -->
+<section id="pending" class="alt">
+  <div class="eyebrow">03 — Client Selections</div>
+  <h2 class="section-title">Items awaiting <em>confirmation</em></h2>
+  <div class="pending-grid">
+    <div class="pend-card"><div class="pend-title">Splashback stone</div><div class="pend-detail">Silestone Seaport Suede or Pebble Nunn — thickness 20mm or 12mm. Supplier: Magnet.</div></div>
+    <div class="pend-card"><div class="pend-title">Washing machine</div><div class="pend-detail">Specification and supplier not yet confirmed.</div></div>
+    <div class="pend-card"><div class="pend-title">Bathroom tiles</div><div class="pend-detail">Floor and wall tiles — supplier, format and finish to be selected by client.</div></div>
+    <div class="pend-card"><div class="pend-title">Bathroom fittings</div><div class="pend-detail">Toilet, shower tray, shower mixer, pump, basin and vanity — all to be confirmed.</div></div>
+    <div class="pend-card"><div class="pend-title">Pocket door leaf</div><div class="pend-detail">3× pocket door kits confirmed at 686×1981mm. Door leaf finish and style to be advised.</div></div>
+    <div class="pend-card"><div class="pend-title">Wall colour</div><div class="pend-detail">Paint colour and finish to be selected prior to decoration phase.</div></div>
+    <div class="pend-card"><div class="pend-title">Appliance upgrade</div><div class="pend-detail">Mid-range allowance included. Higher-spec Neff / Miele range to be quoted on confirmation.</div></div>
+    <div class="pend-card"><div class="pend-title">Studio fixed furniture</div><div class="pend-detail">Bespoke studio furniture — to be priced on design confirmation.</div></div>
+    <div class="pend-card"><div class="pend-title">Commercial light fittings</div><div class="pend-detail">Domestic white plastic included. Commercial-grade fittings to be priced from suppliers.</div></div>
+    <div class="pend-card"><div class="pend-title">Floor colour</div><div class="pend-detail">Herringbone Timeless Oak SDH3740 (Howdens) confirmed as spec — colour variant TBC.</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">ASA Electrical Ltd</div>
+      <div class="footer-brand-sub">Professional General Building Services</div>
+      <div class="footer-contact">
+        Adivalter Sfalsin — Site Manager<br>
+        Mob: <a href="tel:07886546386">0788 654 6386</a><br>
+        <a href="mailto:asaelectrical@me.com">asaelectrical@me.com</a><br>
+        Borehamwood, Hertfordshire
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Pages</div>
+      <ul class="footer-links">
+        <li><a href="#overview">Project Overview</a></li>
+        <li><a href="#programme">Programme &amp; Payments</a></li>
+        <li><a href="specs.html">Materials &amp; Specifications</a></li>
+        <li><a href="#pending">Pending Selections</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Project Reference</div>
+      <div class="footer-reg">
+        Ref: ASA-2026-924<br>
+        Flat 924 · Nell Gwynn House<br>
+        Sloane Avenue · Chelsea<br>
+        London SW3 3BH<br><br>
+        Client: Rickard &amp; Josefin Werneker<br>
+        Company Reg: 05815594<br>
+        VAT: GB477934240
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>In partnership with Chelsea Electrical Ltd (NICEIC Approved Contractor)</span>
+    <span>© 2026 ASA Electrical Ltd</span>
+  </div>
+</footer>
+
+<script>
+  // Trigger hero image zoom on load
+  window.addEventListener('load', () => {
+    const bg = document.getElementById('heroBg');
+    bg.style.backgroundImage = "url('https://adisfalsin.github.io/flat-117/images/nell-gwynn-house.jpg')";
+    setTimeout(() => bg.classList.add('loaded'), 100);
+  });
+</script>
+
+</body>
+</html>
